@@ -1,0 +1,19 @@
+[Unit]
+Description=Emotional Character Chat Service
+After=network.target bluetooth.service
+Wants=bluetooth.service
+
+[Service]
+Type=simple
+ExecStartPre=/sbin/modprobe rfcomm
+WorkingDirectory=/home/ubuntu/first/emotional-chat
+ExecStart=/usr/bin/python3 /home/ubuntu/first/emotional-chat/main.py
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=emotional-chat
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

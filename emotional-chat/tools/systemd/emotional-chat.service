@@ -1,0 +1,60 @@
+[Unit]
+Description=EmotionalChat AI Server
+After=network-online.target bluetooth.service NetworkManager.service dbus.service
+Wants=network-online.target
+Requires=bluetooth.service dbus.service
+BindsTo=bluetooth.service
+PartOf=bluetooth.service
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=notify
+
+# 시작 전 사전 작업
+ExecStartPre=/sbin/modprobe rfcomm
+ExecStartPre=/usr/local/bin/emotional-chat-prestart.sh
+
+# 메인 프로세스 (root 실행)
+ExecStart=/usr/bin/python3 /home/ubuntu/first/emotional-chat/main.py
+WorkingDirectory=/home/ubuntu/first/emotional-chat
+
+# 종료 후 복구
+ExecStopPost=/usr/local/bin/emotional-chat-recovery.sh
+
+# 환경변수
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONFAULTHANDLER=1
+
+# 워치독 (60초)
+WatchdogSec=60
+
+# 재시작 정책
+Restart=on-failure
+RestartSec=10s
+RestartForceExitStatus=10 11 20 30
+RestartPreventExitStatus=40
+
+# 타임아웃
+TimeoutStartSec=120
+TimeoutStopSec=30
+
+# 리소스 제한
+MemoryHigh=512M
+MemoryMax=768M
+TasksMax=64
+LimitNOFILE=4096
+OOMScoreAdjust=-500
+CPUQuota=80%
+
+# 로그
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=emotional-chat
+
+# Kill 설정
+KillMode=mixed
+KillSignal=SIGTERM
+
+[Install]
+WantedBy=multi-user.target

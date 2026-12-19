@@ -1,0 +1,6 @@
+[Unit]
+Description=Bluetooth Recovery Check
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/bluetooth-recovery.sh

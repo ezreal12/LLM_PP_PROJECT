@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "network": {
+    "wifi_ssid": "",
+    "wifi_password": ""
+  },
+  "api_keys": {
+    "openrouter": "",
+    "openai": "",
+    "gemini": ""
+  },
+  "llm": {
+    "model": "openai/gpt-5-mini",
+    "temperature": 0.8,
+    "max_tokens": 65536
+  },
+  "stt": {
+    "language": "ko",
+    "vad_aggressiveness": 3,
+    "silence_threshold_ms": 800,
+    "max_recording_seconds": 30,
+    "model": "whisper-1",
+    "min_rms_energy": 200,
+    "no_speech_prob_threshold": 0.6,
+    "hallucination_blacklist": [
+      "시청해주셔서 감사합니다",
+      "구독과 좋아요 부탁드립니다",
+      "다음 영상에서 만나요",
+      "좋아요와 구독 부탁드립니다",
+      "영상이 도움이 되셨다면",
+      "채널에 가입해 주세요",
+      "감사합니다",
+      "MBC 뉴스",
+      "KBS 뉴스",
+      "SBS 뉴스",
+      "자막 제공",
+      "한국어 자막"
+    ],
+    "min_audio_duration_ms": 500,
+    "vad_rms_threshold": 200
+  },
+  "tts": {
+    "model": "gemini-2.5-flash-preview-tts",
+    "voice_name": "Aoede",
+    "default_style": "neutral",
+    "speed": 1.0
+  },
+  "character": {
+    "name": "김시우",
+    "user_nickname": "사용자"
+  },
+  "conversation": {
+    "context_window_size": 20,
+    "memory_extraction_interval": 5,
+    "evolution_interval": 10,
+    "silence_timeout_seconds": 60,
+    "proactive_talk_min_delay": 30,
+    "proactive_talk_max_delay": 120,
+    "proactive_talk_enabled": false
+  },
+  "audio": {
+    "input_device": "auto",
+    "output_device": "default",
+    "sample_rate": 16000,
+    "channels": 1,
+    "mic_enabled": true,
+    "volume": 80,
+    "chime_volume": 0.2
+  },
+  "bluetooth": {
+    "device_name": "EmotionalChat",
+    "auto_accept": true
+  },
+  "memory_llm": {
+    "temperature": 0.3,
+    "max_tokens": 1500
+  },
+  "embedding": {
+    "model": "openai/text-embedding-3-large",
+    "dimensions": 3072,
+    "batch_size": 20
+  }
+}

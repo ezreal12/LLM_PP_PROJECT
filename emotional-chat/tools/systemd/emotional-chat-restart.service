@@ -1,0 +1,7 @@
+[Unit]
+Description=EmotionalChat Weekly Restart
+After=emotional-chat.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/systemctl restart emotional-chat.service

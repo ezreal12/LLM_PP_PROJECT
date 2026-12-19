@@ -1,0 +1,19 @@
+# /etc/asound.conf
+# emotional-chat 서버는 src/audio/device_detector.py가 USB 마이크를 자동 감지하여
+# sounddevice(PortAudio)에 카드 인덱스를 직접 전달한다.
+# 본 파일은 일반 ALSA 도구(aplay/arecord 등)에 대한 default 폴백만 정의한다.
+#
+# 정책:
+#   - 출력: RPi 내장 3.5mm 잭(bcm2835 Headphones) 고정. USB 스피커 미지원.
+#   - 입력: ALSA default는 정의하지 않음. 서버 코드가 동적 결정.
+# 카드 이름 "Headphones"는 RPi 내장 3.5mm 잭의 안정적 ALSA 카드 ID이다.
+
+pcm.!default {
+    type plug
+    slave.pcm "hw:Headphones,0"
+}
+
+ctl.!default {
+    type hw
+    card Headphones
+}

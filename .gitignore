@@ -1,0 +1,43 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+*.swp
+*.swo
+*~
+
+# Android build artifacts (covered by android/.gitignore but also here for safety)
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+android/.idea/workspace.xml
+android/.idea/navEditor.xml
+android/.idea/assetWizardSettings.xml
+android/.idea/caches/
+android/.idea/libraries/
+android/.idea/modules.xml
+android/captures/
+android/.externalNativeBuild/
+android/.cxx/
+android/.kotlin/
+*.iml
+
+# Serena cache
+.serena/cache/
+
+# Claude Code runtime / worktrees
+.claude/scheduled_tasks.lock
+.claude/worktrees/
+WORKTREES_STATUS.md
+WORKTREE_*.md
+
+# Python
+__pycache__
+
+# Runtime data / logs
+*.db
+*.db-shm
+*.db-wal
+*.log

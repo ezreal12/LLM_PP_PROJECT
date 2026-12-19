@@ -1,0 +1,34 @@
+# LLM / AI
+langchain>=0.3
+langchain-openai>=0.2
+langgraph>=0.2
+langgraph-checkpoint-sqlite>=0.1
+openai>=1.0
+google-genai>=1.0
+
+# Audio
+sounddevice>=0.4
+numpy>=1.24
+webrtcvad>=2.0.10
+
+# Bluetooth
+dbus-next>=0.2.3  # M1-S-04: 0.2.3으로 NewConnection fd int/Unixfd 양쪽 호환 검증됨
+
+# HTTP
+httpx>=0.25
+
+# Test
+pytest>=8.0
+pytest-asyncio>=0.23
+
+# Logging
+python-json-logger>=2.0
+
+# Vector
+sqlite-vec>=0.1
+
+# Billing / Cost tracking
+aiosqlite>=0.19
+
+# UI
+rich>=13.0

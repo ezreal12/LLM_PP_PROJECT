@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# 가상환경
+venv/
+.venv/
+env/
+
+# 런타임 생성 데이터
+data/memory.db
+data/*.db
+
+# 로그
+logs/
+*.log
+
+# 사용자 런타임 데이터 (테스트 후 초기화되는 파일)
+config/user_profile.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# pytest 캐시
+.pytest_cache/
+.coverage
+
+# pip 오류 파일
+=*
+
+# 임시 파일
+/tmp/
+*.tmp
